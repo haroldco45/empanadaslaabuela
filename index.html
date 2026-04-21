@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Arepa X4 — Pide tu Menú</title>
+<title>Empanadas La Abuela — Pide tu Menú</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --black:#0d0d0d; --yellow:#F5C400; --red:#CC1111;
-  --red2:#a00d0d; --white:#fff; --card:#161616;
+  --black:#0d0d0d; --yellow:#FFD700; --red:#D32F2F;
+  --red2:#9a1b1b; --white:#fff; --card:#161616;
   --border:#252525; --gray:#1e1e1e; --muted:#888;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -18,241 +18,151 @@ body{background:var(--black);font-family:'Nunito',sans-serif;color:var(--white);
 /* ---- GATE ---- */
 #gate{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;}
 #gate.hidden{display:none;}
-.gate-box{background:var(--card);border:2px solid var(--yellow);border-radius:20px;padding:32px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 60px rgba(245,196,0,.18);}
+.gate-box{background:var(--card);border:2px solid var(--red);border-radius:20px;padding:32px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 60px rgba(211,47,47,.18);}
 .gate-logo-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;}
-.g-badge{background:var(--yellow);width:60px;height:60px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-4deg);flex-shrink:0;}
-.g-badge .b1{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--black);line-height:1;}
-.g-badge .b2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--red);line-height:1;}
-.gate-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--white);}
-.gate-sub{font-size:.72rem;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.g-badge{background:var(--red);width:60px;height:60px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--yellow);flex-shrink:0;}
+.g-badge .b1{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--white);line-height:1;}
+.gate-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:var(--white);}
+.gate-sub{font-size:.72rem;color:var(--yellow);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
 .gate-desc{font-size:.83rem;color:#ccc;margin-bottom:20px;line-height:1.5;}
-.g-input{width:100%;padding:12px 14px;background:#222;border:1.5px solid #444;border-radius:10px;color:var(--white);font-size:1rem;font-family:'Nunito',sans-serif;margin-bottom:10px;outline:none;transition:border-color .2s;}
-.g-input:focus{border-color:var(--yellow);}
-.g-btn{width:100%;padding:14px;background:var(--yellow);color:var(--black);border:none;border-radius:10px;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:2px;cursor:pointer;}
-.g-trial{margin-top:10px;background:transparent;border:1.5px solid #333;color:#999;width:100%;padding:10px;border-radius:10px;font-size:.83rem;cursor:pointer;transition:border-color .2s,color .2s;}
-.g-trial:hover{border-color:var(--yellow);color:var(--yellow);}
+.g-input{width:100%;padding:12px 14px;background:#222;border:1.5px solid #444;border-radius:10px;color:var(--white);font-size:1rem;margin-bottom:10px;outline:none;transition:border-color .2s;}
+.g-btn{width:100%;padding:14px;background:var(--red);color:var(--white);border:none;border-radius:10px;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:2px;cursor:pointer;}
+.g-trial{margin-top:10px;background:transparent;border:1.5px solid #333;color:#999;width:100%;padding:10px;border-radius:10px;font-size:.83rem;cursor:pointer;}
 .g-err{color:var(--red);font-size:.78rem;margin-top:6px;min-height:16px;}
 
 /* ---- EXPIRED ---- */
 #expired{position:fixed;inset:0;background:rgba(0,0,0,.98);z-index:9998;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;}
 #expired.show{display:flex;}
 #expired h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--red);margin-bottom:10px;}
-#expired p{color:#ccc;font-size:.88rem;line-height:1.6;}
-#expired a{display:inline-block;margin-top:18px;background:var(--yellow);color:var(--black);padding:12px 26px;border-radius:10px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;text-decoration:none;}
+#expired a{display:inline-block;margin-top:18px;background:var(--yellow);color:var(--black);padding:12px 26px;border-radius:10px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;text-decoration:none;}
 
 /* ---- HEADER ---- */
-header{background:linear-gradient(135deg,#111,#1e1200);border-bottom:3px solid var(--yellow);padding:16px 14px 12px;position:sticky;top:0;z-index:100;}
+header{background:linear-gradient(135deg,#600,#000);border-bottom:3px solid var(--yellow);padding:16px 14px 12px;position:sticky;top:0;z-index:100;}
 .hdr-inner{display:flex;align-items:center;gap:12px;}
-.hdr-badge{background:var(--yellow);width:58px;height:58px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-3deg);flex-shrink:0;box-shadow:0 4px 16px rgba(245,196,0,.35);}
-.hdr-badge .hb1{font-family:'Bebas Neue',sans-serif;font-size:.85rem;color:var(--black);line-height:1;}
-.hdr-badge .hb2{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--red);line-height:1;}
-.hdr-text h1{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;line-height:1;}
-.hdr-text span{font-size:.68rem;color:var(--yellow);letter-spacing:2px;text-transform:uppercase;}
-.cart-btn{margin-left:auto;position:relative;background:var(--red);border:none;width:50px;height:50px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;transition:transform .15s;}
-.cart-btn:active{transform:scale(.93);}
-.cart-count{position:absolute;top:-5px;right:-5px;background:var(--yellow);color:var(--black);width:20px;height:20px;border-radius:50%;font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;}
+.hdr-badge{background:var(--red);width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 16px rgba(211,47,47,.35);border:2px solid var(--yellow);}
+.hdr-badge .hb1{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--white);line-height:1;}
+.hdr-text h1{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:2px;line-height:1;}
+.hdr-text span{font-size:.65rem;color:var(--yellow);letter-spacing:1px;text-transform:uppercase;font-weight:800;}
+.cart-btn{margin-left:auto;position:relative;background:var(--red);border:none;width:50px;height:50px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.cart-count{position:absolute;top:-5px;right:-5px;background:var(--yellow);color:var(--black);width:20px;height:20px;border-radius:50%;font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;}
 .cart-count.hidden{display:none;}
 
 /* ---- CLOCK BAR ---- */
 .clock-bar{background:#111;border-bottom:1px solid #1a1a1a;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
 #clock{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--yellow);letter-spacing:3px;}
 .clock-date{font-size:.68rem;color:var(--muted);}
-.sub-badge{background:var(--red);padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:1px;}
-#countdown{font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--yellow);letter-spacing:1px;}
+.sub-badge{background:var(--red);padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:700;}
+#countdown{font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--yellow);}
 
 /* ---- ORDER TYPE BAR ---- */
 .order-type-bar{display:flex;gap:8px;padding:12px 14px;background:#0f0f0f;border-bottom:1px solid var(--border);}
-.ot-btn{flex:1;padding:10px 6px;border-radius:10px;border:2px solid var(--border);background:transparent;color:var(--muted);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
-.ot-btn.active{background:var(--yellow);color:var(--black);border-color:var(--yellow);}
+.ot-btn{flex:1;padding:10px 6px;border-radius:10px;border:2px solid var(--border);background:transparent;color:var(--muted);font-family:'Bebas Neue',sans-serif;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+.ot-btn.active{background:var(--red);color:var(--white);border-color:var(--yellow);}
 
 /* ---- MAIN ---- */
 main{padding:12px 12px 120px;}
 .sec-title{display:flex;align-items:center;gap:8px;background:var(--red);padding:8px 14px;border-radius:10px 10px 0 0;margin-top:16px;font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:2px;}
 .sec-card{background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;margin-bottom:4px;}
-.sec-note{background:#1a1a1a;padding:9px 14px;font-size:.75rem;color:#bbb;line-height:1.5;border-bottom:1px solid var(--border);}
 
 /* ---- MENU ITEM ---- */
-.mi{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;transition:background .15s;}
+.mi{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
 .mi:last-child{border-bottom:none;}
-.mi:active{background:#1c1c1c;}
 .mi-info{flex:1;}
 .mi-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .mi-name{font-weight:800;font-size:.93rem;color:var(--yellow);line-height:1.2;}
-.mi-price{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--white);background:var(--red);padding:2px 9px;border-radius:5px;white-space:nowrap;flex-shrink:0;}
+.mi-price{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--white);background:var(--red2);padding:2px 9px;border-radius:5px;}
 .mi-price.na{background:#444;}
-.mi-desc{font-size:.73rem;color:#999;margin-top:3px;line-height:1.4;}
-.mi-note{font-size:.7rem;color:#666;font-style:italic;margin-top:2px;}
+.mi-desc{font-size:.73rem;color:#999;margin-top:3px;}
 
 /* ADD BUTTON */
 .add-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0;}
-.add-btn{width:34px;height:34px;border-radius:8px;border:none;background:var(--yellow);color:var(--black);font-size:1.2rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .1s;}
-.add-btn:active{transform:scale(.9);}
+.add-btn{width:34px;height:34px;border-radius:8px;border:none;background:var(--yellow);color:var(--black);font-size:1.2rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 .add-btn.minus{background:#2a2a2a;color:var(--white);}
-.add-btn.disabled{background:#222;color:#555;cursor:default;}
+.add-btn.disabled{opacity:0.3;cursor:default;}
 .item-qty{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--white);min-width:18px;text-align:center;}
 
-/* ---- DOMICILIOS ---- */
-.dom-banner{margin-top:18px;background:linear-gradient(135deg,var(--red),#8a0000);border-radius:14px;padding:16px 18px;text-align:center;box-shadow:0 6px 30px rgba(204,17,17,.35);}
+/* ---- DOMICILIOS BANNER ---- */
+.dom-banner{margin-top:18px;background:linear-gradient(135deg,var(--red),#8a0000);border-radius:14px;padding:16px 18px;text-align:center;box-shadow:0 6px 20px rgba(211,47,47,0.3);}
 .dom-label{font-size:.72rem;letter-spacing:3px;color:rgba(255,255,255,.7);text-transform:uppercase;}
 .dom-num{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:3px;}
 
-/* ---- CART DRAWER ---- */
-#cartDrawer{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;pointer-events:none;}
-#cartDrawer.open{pointer-events:all;}
-.cart-overlay{position:absolute;inset:0;background:rgba(0,0,0,.7);opacity:0;transition:opacity .3s;}
-#cartDrawer.open .cart-overlay{opacity:1;}
-.cart-panel{position:absolute;bottom:0;left:0;right:0;max-height:92vh;background:var(--card);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;overflow:hidden;}
-#cartDrawer.open .cart-panel{transform:translateY(0);}
-.cart-handle{width:40px;height:4px;background:#333;border-radius:4px;margin:10px auto 0;}
-.cart-header{padding:14px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
-.cart-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;}
-.cart-close{background:transparent;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;padding:4px 8px;}
-.cart-items{overflow-y:auto;flex:1;padding:10px 14px;}
+/* ---- DRAWERS (CART & CHECKOUT) ---- */
+#cartDrawer, #checkoutDrawer {position:fixed;inset:0;z-index:500;display:none;flex-direction:column;}
+#cartDrawer.open, #checkoutDrawer.open {display:flex;}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.8);}
+.panel{position:absolute;bottom:0;left:0;right:0;max-height:92vh;background:var(--card);border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;z-index:10;}
+.cart-header, .co-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-items, .co-body{overflow-y:auto;flex:1;padding:16px;}
 .ci{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
-.ci:last-child{border-bottom:none;}
 .ci-name{flex:1;font-weight:700;font-size:.88rem;color:var(--yellow);}
-.ci-qty-wrap{display:flex;align-items:center;gap:6px;}
-.ci-qty{font-family:'Bebas Neue',sans-serif;font-size:1rem;}
-.ci-subtotal{font-weight:800;font-size:.88rem;color:var(--white);min-width:60px;text-align:right;}
-.ci-remove{background:transparent;border:none;color:#555;font-size:1rem;cursor:pointer;padding:2px 6px;}
-.cart-empty{text-align:center;padding:30px;color:var(--muted);font-size:.88rem;}
-.cart-total-bar{padding:12px 16px;background:#111;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
-.ct-label{font-size:.8rem;color:var(--muted);}
-.ct-val{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--yellow);}
-.checkout-btn{width:100%;margin:0 16px 16px;padding:16px;background:var(--yellow);color:var(--black);border:none;border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;cursor:pointer;transition:transform .1s;}
-.checkout-btn:active{transform:scale(.98);}
-.checkout-btn-wrap{padding:0 16px 16px;}
+.ci-subtotal{font-weight:800;font-size:.88rem;min-width:60px;text-align:right;}
+.cart-total-bar{padding:12px 16px;background:#111;display:flex;align-items:center;justify-content:space-between;}
+.checkout-btn, .send-btn{width:100%;padding:16px;background:var(--yellow);color:var(--black);border:none;border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;cursor:pointer;margin-top:10px;}
+.send-btn{background:#25D366;color:white;display:flex;align-items:center;justify-content:center;gap:10px;}
 
-/* ---- CHECKOUT FORM ---- */
-#checkoutDrawer{position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;pointer-events:none;}
-#checkoutDrawer.open{pointer-events:all;}
-.co-overlay{position:absolute;inset:0;background:rgba(0,0,0,.8);opacity:0;transition:opacity .3s;}
-#checkoutDrawer.open .co-overlay{opacity:1;}
-.co-panel{position:absolute;bottom:0;left:0;right:0;max-height:96vh;background:var(--card);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;overflow:hidden;}
-#checkoutDrawer.open .co-panel{transform:translateY(0);}
-.co-handle{width:40px;height:4px;background:#333;border-radius:4px;margin:10px auto 0;}
-.co-header{padding:14px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
-.co-back{background:transparent;border:none;color:var(--yellow);font-size:1.1rem;cursor:pointer;padding:4px 8px;}
-.co-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:2px;flex:1;}
-.co-body{overflow-y:auto;flex:1;padding:16px;}
-
-/* ORDER TYPE TABS IN FORM */
-.form-ot{display:flex;gap:8px;margin-bottom:18px;}
-.form-ot-btn{flex:1;padding:10px;border-radius:10px;border:2px solid var(--border);background:transparent;color:var(--muted);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;transition:all .2s;}
-.form-ot-btn.active{background:var(--yellow);color:var(--black);border-color:var(--yellow);}
-
+/* FORM ELEMENTS */
 .form-group{margin-bottom:14px;}
-.form-label{font-size:.72rem;color:var(--yellow);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;display:block;}
-.form-input,.form-select,.form-textarea{width:100%;padding:11px 14px;background:#1e1e1e;border:1.5px solid var(--border);border-radius:10px;color:var(--white);font-size:.93rem;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s;}
-.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--yellow);}
-.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23888' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
-.form-select option{background:#1e1e1e;}
-.form-textarea{min-height:70px;resize:none;line-height:1.5;}
-.domicilio-fields{display:block;}
-.mesa-field{display:none;}
+.form-label{font-size:.72rem;color:var(--yellow);font-weight:700;text-transform:uppercase;margin-bottom:5px;display:block;}
+.form-input, .form-textarea{width:100%;padding:11px 14px;background:#1e1e1e;border:1.5px solid var(--border);border-radius:10px;color:var(--white);outline:none;}
+.gps-btn{width:100%;padding:11px;background:transparent;border:2px solid #2a6e3f;border-radius:10px;color:#4ade80;font-family:'Bebas Neue',sans-serif;cursor:pointer;margin-top:8px;}
 
-/* GPS */
-.gps-box{background:#111;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:8px;}
-.gps-btn{width:100%;padding:11px;background:transparent;border:2px solid #2a6e3f;border-radius:10px;color:#4ade80;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;}
-.gps-btn:active{background:rgba(74,222,128,.08);}
-.gps-btn.loading{border-color:#555;color:#777;cursor:default;}
-.gps-status{font-size:.72rem;margin-top:7px;line-height:1.4;min-height:16px;}
-.gps-status.ok{color:#4ade80;}
-.gps-status.err{color:var(--red);}
-.gps-status.loading{color:#aaa;}
-.gps-map-link{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:.75rem;color:var(--yellow);text-decoration:none;font-weight:700;}
-.gps-map-link:hover{text-decoration:underline;}
-
-/* ORDER SUMMARY in form */
-.order-summary{background:#111;border-radius:12px;padding:12px;margin-bottom:16px;}
-.os-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:1px;color:var(--yellow);margin-bottom:8px;}
-.os-item{display:flex;justify-content:space-between;font-size:.8rem;color:#ccc;padding:3px 0;}
-.os-total{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem;color:var(--white);border-top:1px solid var(--border);margin-top:8px;padding-top:8px;}
-
-/* PAYMENT OPTIONS */
-.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.pay-opt{padding:10px 8px;border-radius:10px;border:2px solid var(--border);background:transparent;color:var(--muted);font-size:.82rem;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px;}
-.pay-opt .pay-ico{font-size:1.3rem;}
-.pay-opt.selected{border-color:var(--yellow);background:rgba(245,196,0,.08);color:var(--yellow);}
-
-/* SEND BTN */
-.send-btn{width:100%;padding:16px;background:linear-gradient(135deg,#25D366,#1aad52);color:var(--white);border:none;border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;transition:transform .1s;}
-.send-btn:active{transform:scale(.98);}
-.send-err{color:var(--red);font-size:.78rem;margin-top:6px;text-align:center;min-height:16px;}
-
-/* SAVED DATA BADGE */
-.saved-badge{display:none;align-items:center;gap:6px;background:rgba(74,222,128,.08);border:1px solid #2a6e3f;border-radius:8px;padding:7px 12px;margin-bottom:14px;font-size:.75rem;color:#4ade80;}
-.saved-badge.show{display:flex;}
-.saved-clear{margin-left:auto;background:transparent;border:none;color:#555;font-size:.8rem;cursor:pointer;text-decoration:underline;}
-
-/* ---- SUCCESS ---- */
+/* SUCCESS */
 #successScreen{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:700;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;}
 #successScreen.show{display:flex;}
-.success-ico{font-size:4rem;margin-bottom:16px;animation:bounce .6s ease;}
-@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
-#successScreen h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--yellow);margin-bottom:8px;}
-#successScreen p{color:#ccc;font-size:.88rem;line-height:1.6;max-width:300px;}
-.success-back{margin-top:20px;background:var(--yellow);color:var(--black);border:none;padding:14px 30px;border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;cursor:pointer;}
 
-/* ---- FLOAT CART ---- */
-.float-cart{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--black);border:none;border-radius:50px;padding:14px 26px;display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;cursor:pointer;box-shadow:0 6px 30px rgba(245,196,0,.4);z-index:200;transition:transform .15s;white-space:nowrap;}
-.float-cart:active{transform:translateX(-50%) scale(.97);}
+/* FLOAT CART */
+.float-cart{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--black);border:none;border-radius:50px;padding:14px 26px;display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:1rem;z-index:200;}
 .float-cart.hidden{display:none;}
-.fc-total{background:var(--black);color:var(--yellow);padding:3px 10px;border-radius:20px;font-size:.9rem;}
+.fc-total{background:var(--black);color:var(--yellow);padding:3px 10px;border-radius:20px;}
 
-footer{text-align:center;padding:14px;font-size:.6rem;color:#333;letter-spacing:1px;border-top:1px solid #111;}
+footer{text-align:center;padding:14px;font-size:.6rem;color:#333;border-top:1px solid #111;}
 </style>
 </head>
 <body>
 
-<!-- GATE -->
 <div id="gate">
   <div class="gate-box">
     <div class="gate-logo-wrap">
-      <div class="g-badge"><span class="b1">Arepa</span><span class="b2">X4</span></div>
+      <div class="g-badge"><span class="b1">LA</span></div>
       <div>
-        <div class="gate-title">Arepa X4</div>
-        <div class="gate-sub">Menú Digital</div>
+        <div class="gate-title">EMPANADAS LA ABUELA</div>
+        <div class="gate-sub">Hechas con Amor</div>
       </div>
     </div>
-    <div class="gate-desc">Ingresa tu código de activación para acceder al menú y hacer pedidos. Suscripción de <strong>10 días</strong>.</div>
-    <input type="text" id="codeInput" class="g-input" placeholder="CÓDIGO DE ACTIVACIÓN" maxlength="20" autocomplete="off">
-    <button class="g-btn" onclick="activateCode()">🔓 ACTIVAR</button>
+    <div class="gate-desc">Ingresa tu código de activación para acceder al menú. Suscripción administrada por GitHub.</div>
+    <input type="text" id="codeInput" class="g-input" placeholder="CÓDIGO DE ACTIVACIÓN" autocomplete="off">
+    <button class="g-btn" onclick="activateCode()">🔓 ACTIVAR TARJETA</button>
     <div class="g-err" id="gateErr"></div>
     <button class="g-trial" onclick="startTrial()">⏱ Prueba gratis 10 días</button>
   </div>
 </div>
 
-<!-- EXPIRED -->
 <div id="expired">
-  <h2>⛔ Suscripción Vencida</h2>
-  <p>Tu acceso expiró.<br>Renueva tu suscripción para seguir pidiendo.</p>
-  <a href="https://wa.me/573137340806?text=Hola!%20Quiero%20renovar%20el%20men%C3%BA%20digital%20Arepa%20X4" target="_blank">📲 Renovar por WhatsApp</a>
+  <h2>⛔ Acceso Vencido</h2>
+  <p>Tu suscripción digital ha expirado.<br>Renueva para seguir recibiendo pedidos.</p>
+  <a href="https://wa.me/573117700431?text=Hola!%20Quiero%20renovar%20el%20men%C3%BA%20de%20Empanadas%20La%20Abuela" target="_blank">📲 Hablar con Soporte</a>
 </div>
 
-<!-- HEADER -->
 <header>
   <div class="hdr-inner">
-    <div class="hdr-badge"><span class="hb1">Arepa</span><span class="hb2">X4</span></div>
+    <div class="hdr-badge"><span class="hb1">LA</span></div>
     <div class="hdr-text">
-      <h1>Arepa X4</h1>
-      <span>Asados y Restaurante</span>
+      <h1>LA ABUELA</h1>
+      <span>Empanadas & Pasteles</span>
     </div>
     <button class="cart-btn" onclick="openCart()">
-      🛒
-      <span class="cart-count hidden" id="cartCount">0</span>
+      🛒 <span class="cart-count hidden" id="cartCount">0</span>
     </button>
   </div>
 </header>
 
-<!-- CLOCK BAR -->
 <div class="clock-bar">
   <div style="display:flex;align-items:center;gap:8px;">
     <div id="clock">00:00:00</div>
     <div class="clock-date" id="clockDate"></div>
   </div>
   <div style="display:flex;align-items:center;gap:8px;">
-    <span class="sub-badge">🟢 ACTIVO</span>
+    <span class="sub-badge">🟢 ONLINE</span>
     <div style="text-align:right;">
       <div style="font-size:.6rem;color:#555;">VENCE EN</div>
       <div id="countdown">—</div>
@@ -260,700 +170,301 @@ footer{text-align:center;padding:14px;font-size:.6rem;color:#333;letter-spacing:
   </div>
 </div>
 
-<!-- ORDER TYPE BAR -->
 <div class="order-type-bar">
   <button class="ot-btn active" id="otDom" onclick="setOrderType('domicilio')">🛵 Domicilio</button>
   <button class="ot-btn" id="otMesa" onclick="setOrderType('mesa')">🍽️ En Mesa</button>
 </div>
 
-<!-- MAIN MENU -->
 <main id="menuMain">
 
-  <!-- AREPAS -->
-  <div class="sec-title"><span>🫓</span> AREPAS</div>
+  <div class="sec-title"><span>🥟</span> EMPANADAS Y PASTELES</div>
   <div class="sec-card">
-    <div class="mi" data-id="a1" data-name="Arepa solo queso" data-price="7000">
+    <div class="mi" data-id="e1" data-name="Empanada de Carne" data-price="0">
       <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Arepa solo queso</span><span class="mi-price">$7.000</span></div>
-        <div class="mi-desc">Queso costeño y mantequilla.</div>
+        <div class="mi-row"><span class="mi-name">Empanada de Carne</span><span class="mi-price na">CONSULTAR</span></div>
+        <div class="mi-desc">Maíz seleccionado con carne desmechada.</div>
       </div>
       <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('a1',-1)">−</button>
-        <span class="item-qty" id="qty-a1">0</span>
-        <button class="add-btn" onclick="changeQty('a1',1)">+</button>
+        <button class="add-btn minus disabled" onclick="changeQty('e1',-1)">−</button>
+        <span class="item-qty" id="qty-e1">0</span>
+        <button class="add-btn" onclick="changeQty('e1',1)">+</button>
       </div>
     </div>
-    <div class="mi" data-id="a2" data-name="Arepa con jamón o mortadela" data-price="9000">
+    <div class="mi" data-id="e2" data-name="Empanada de Pollo" data-price="0">
       <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Arepa con jamón o mortadela</span><span class="mi-price">$9.000</span></div>
-        <div class="mi-desc">Mantequilla, queso costeño y jamón o mortadela.</div>
+        <div class="mi-row"><span class="mi-name">Empanada de Pollo</span><span class="mi-price na">CONSULTAR</span></div>
+        <div class="mi-desc">Maíz seleccionado con pollo desmechado.</div>
       </div>
       <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('a2',-1)">−</button>
-        <span class="item-qty" id="qty-a2">0</span>
-        <button class="add-btn" onclick="changeQty('a2',1)">+</button>
+        <button class="add-btn minus disabled" onclick="changeQty('e2',-1)">−</button>
+        <span class="item-qty" id="qty-e2">0</span>
+        <button class="add-btn" onclick="changeQty('e2',1)">+</button>
       </div>
     </div>
-    <div class="mi" data-id="a3" data-name="Arepa con todo" data-price="14000">
+    <div class="mi" data-id="e3" data-name="Pastel de Carne" data-price="0">
       <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Arepa con todo</span><span class="mi-price">$14.000</span></div>
-        <div class="mi-desc">Queso costeño, pollo, chicharrón, salchicha tipo ranchera, Butifarra y carne desmechada.</div>
+        <div class="mi-row"><span class="mi-name">Pastel de Carne</span><span class="mi-price na">CONSULTAR</span></div>
       </div>
       <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('a3',-1)">−</button>
-        <span class="item-qty" id="qty-a3">0</span>
-        <button class="add-btn" onclick="changeQty('a3',1)">+</button>
-      </div>
-    </div>
-    <div class="mi" data-id="a4" data-name="Arepa con todo + adicional" data-price="17000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Arepa con todo + adicional</span><span class="mi-price">$17.000</span></div>
-        <div class="mi-desc">Incluye todos los ingredientes + adición extra.</div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('a4',-1)">−</button>
-        <span class="item-qty" id="qty-a4">0</span>
-        <button class="add-btn" onclick="changeQty('a4',1)">+</button>
-      </div>
-    </div>
-    <div class="mi" data-id="a5" data-name="Pollo a la broaster" data-price="0">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Pollo a la broaster</span><span class="mi-price na">CONSULTAR</span></div>
-        <div class="mi-desc">Pollo apanado crujiente, servido con papas y aderezo de la casa.</div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('a5',-1)">−</button>
-        <span class="item-qty" id="qty-a5">0</span>
-        <button class="add-btn" onclick="changeQty('a5',1)">+</button>
+        <button class="add-btn minus disabled" onclick="changeQty('e3',-1)">−</button>
+        <span class="item-qty" id="qty-e3">0</span>
+        <button class="add-btn" onclick="changeQty('e3',1)">+</button>
       </div>
     </div>
   </div>
 
-  <!-- SALCHIPAPAS -->
-  <div class="sec-title"><span>🌭</span> SALCHIPAPAS</div>
+  <div class="sec-title"><span>🔥</span> COMPLEMENTOS</div>
   <div class="sec-card">
-    <div class="mi" data-id="s1" data-name="Salchipapa" data-price="15000">
+    <div class="mi" data-id="c1" data-name="Butifarras (Unidad)" data-price="0">
       <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Salchipapa</span><span class="mi-price">$15.000</span></div>
-        <div class="mi-desc">Papas, salchicha mixta, Butifarra, salchicha tipo ranchera, maíz, queso mozarela.</div>
-        <div class="mi-note">Opcional: ripio de papa</div>
+        <div class="mi-row"><span class="mi-name">Butifarras</span><span class="mi-price na">CONSULTAR</span></div>
       </div>
       <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('s1',-1)">−</button>
-        <span class="item-qty" id="qty-s1">0</span>
-        <button class="add-btn" onclick="changeQty('s1',1)">+</button>
-      </div>
-    </div>
-    <div class="mi" data-id="s2" data-name="Salchipapa Doble" data-price="25000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Salchipapa Doble</span><span class="mi-price">$25.000</span></div>
-        <div class="mi-desc">Papas, salchicha mixta, Butifarra, salchicha tipo ranchera, maíz.</div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('s2',-1)">−</button>
-        <span class="item-qty" id="qty-s2">0</span>
-        <button class="add-btn" onclick="changeQty('s2',1)">+</button>
+        <button class="add-btn minus disabled" onclick="changeQty('c1',-1)">−</button>
+        <span class="item-qty" id="qty-c1">0</span>
+        <button class="add-btn" onclick="changeQty('c1',1)">+</button>
       </div>
     </div>
   </div>
 
-  <!-- ASADOS AL CARBÓN -->
-  <div class="sec-title"><span>🔥</span> ASADOS AL CARBÓN</div>
-  <div class="sec-card">
-    <div class="sec-note">Todos acompañados de yuca, papas al vapor, ensalada y chorizo campesino.</div>
-    <div class="mi" data-id="as1" data-name="Cañón de cerdo 210gr" data-price="22000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Cañón de cerdo <small style="color:#888;font-weight:400;">210 gr</small></span><span class="mi-price">$22.000</span></div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('as1',-1)">−</button>
-        <span class="item-qty" id="qty-as1">0</span>
-        <button class="add-btn" onclick="changeQty('as1',1)">+</button>
-      </div>
-    </div>
-    <div class="mi" data-id="as2" data-name="Res Aldana (churrasco) 210gr" data-price="25000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Res Aldana <small style="color:#888;font-weight:400;">(churrasco) 210 gr</small></span><span class="mi-price">$25.000</span></div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('as2',-1)">−</button>
-        <span class="item-qty" id="qty-as2">0</span>
-        <button class="add-btn" onclick="changeQty('as2',1)">+</button>
-      </div>
-    </div>
-    <div class="mi" data-id="as3" data-name="Res Punta de Anca 210gr" data-price="27000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Res Punta de Anca <small style="color:#888;font-weight:400;">210 gr</small></span><span class="mi-price">$27.000</span></div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('as3',-1)">−</button>
-        <span class="item-qty" id="qty-as3">0</span>
-        <button class="add-btn" onclick="changeQty('as3',1)">+</button>
-      </div>
-    </div>
-    <div class="mi" data-id="as4" data-name="Pechuga 240gr" data-price="24000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Pechuga <small style="color:#888;font-weight:400;">240 gr</small></span><span class="mi-price">$24.000</span></div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('as4',-1)">−</button>
-        <span class="item-qty" id="qty-as4">0</span>
-        <button class="add-btn" onclick="changeQty('as4',1)">+</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- BEBIDAS -->
   <div class="sec-title"><span>🥤</span> BEBIDAS</div>
   <div class="sec-card">
-    <div class="mi" data-id="b1" data-name="Coca Cola 1.5L" data-price="10000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Coca Cola 1.5 Ml</span><span class="mi-price">$10.000</span></div>
-      </div>
+    <div class="mi" data-id="b1" data-name="Jugo Natural Mora" data-price="0">
+      <div class="mi-info"><span class="mi-name">Jugo de Mora</span></div>
       <div class="add-wrap">
         <button class="add-btn minus disabled" onclick="changeQty('b1',-1)">−</button>
         <span class="item-qty" id="qty-b1">0</span>
         <button class="add-btn" onclick="changeQty('b1',1)">+</button>
       </div>
     </div>
-    <div class="mi" data-id="b2" data-name="Postobón 1.5L" data-price="8000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Postobón 1.5 Ml</span><span class="mi-price">$8.000</span></div>
-      </div>
+    <div class="mi" data-id="b2" data-name="Jugo Natural Maracuyá" data-price="0">
+      <div class="mi-info"><span class="mi-name">Jugo de Maracuyá</span></div>
       <div class="add-wrap">
         <button class="add-btn minus disabled" onclick="changeQty('b2',-1)">−</button>
         <span class="item-qty" id="qty-b2">0</span>
         <button class="add-btn" onclick="changeQty('b2',1)">+</button>
       </div>
     </div>
-    <div class="mi" data-id="b3" data-name="Coronita" data-price="6000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Coronita</span><span class="mi-price">$6.000</span></div>
-      </div>
+    <div class="mi" data-id="b3" data-name="Tinto de Greca" data-price="0">
+      <div class="mi-info"><span class="mi-name">Tinto de Greca</span></div>
       <div class="add-wrap">
         <button class="add-btn minus disabled" onclick="changeQty('b3',-1)">−</button>
         <span class="item-qty" id="qty-b3">0</span>
         <button class="add-btn" onclick="changeQty('b3',1)">+</button>
       </div>
     </div>
-    <div class="mi" data-id="b4" data-name="Cerveza (Light/Pilsen/Negra/Costeñita)" data-price="5000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Cervezas</span><span class="mi-price">$5.000</span></div>
-        <div class="mi-desc">Light, Pilsen, Negra, Costeñita</div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('b4',-1)">−</button>
-        <span class="item-qty" id="qty-b4">0</span>
-        <button class="add-btn" onclick="changeQty('b4',1)">+</button>
-      </div>
-    </div>
-    <div class="mi" data-id="b5" data-name="Gaseosa (Hit/Coca Cola/Postobón)" data-price="5000">
-      <div class="mi-info">
-        <div class="mi-row"><span class="mi-name">Gaseosas</span><span class="mi-price">$5.000</span></div>
-        <div class="mi-desc">Hit, Coca Cola, Postobón</div>
-      </div>
-      <div class="add-wrap">
-        <button class="add-btn minus disabled" onclick="changeQty('b5',-1)">−</button>
-        <span class="item-qty" id="qty-b5">0</span>
-        <button class="add-btn" onclick="changeQty('b5',1)">+</button>
-      </div>
-    </div>
   </div>
 
-  <!-- BANNER -->
   <div class="dom-banner">
-    <div class="dom-label">📦 Domicilios</div>
-    <div class="dom-num">313 734 0806</div>
+    <div class="dom-label">📦 Pedidos al WhatsApp</div>
+    <div class="dom-num">311 430 6195</div>
   </div>
 
 </main>
 
 <footer>
-  <div style="font-size:.7rem;color:#555;letter-spacing:1px;">Desarrollada por <span style="color:#F5C400;font-weight:700;">Vibras Positivas HM</span> — Derechos de Autor Reservados</div>
-  <div style="font-size:.6rem;color:#333;margin-top:3px;">📲 3117700431</div>
+  <div>App desarrollada por <span style="color:var(--yellow);font-weight:700;">Vibras Positivas</span> — Derechos Reservados</div>
+  <div style="margin-top:4px;">📲 3117700431</div>
 </footer>
 
-<!-- FLOAT CART BUTTON -->
 <button class="float-cart hidden" id="floatCart" onclick="openCart()">
-  🛒 Ver pedido · <span class="fc-total" id="fcTotal">$0</span>
+  🛒 Ver Pedido · <span class="fc-total" id="fcTotal">$0</span>
 </button>
 
-<!-- CART DRAWER -->
 <div id="cartDrawer">
-  <div class="cart-overlay" onclick="closeCart()"></div>
-  <div class="cart-panel">
-    <div class="cart-handle"></div>
+  <div class="overlay" onclick="closeCart()"></div>
+  <div class="panel">
     <div class="cart-header">
       <h2>🛒 Tu Pedido</h2>
-      <button class="cart-close" onclick="closeCart()">✕</button>
+      <button onclick="closeCart()" style="background:none;border:none;color:white;font-size:1.5rem;">✕</button>
     </div>
-    <div class="cart-items" id="cartItems">
-      <div class="cart-empty">Tu carrito está vacío.<br>Agrega productos del menú.</div>
-    </div>
+    <div class="cart-items" id="cartItems"></div>
     <div class="cart-total-bar">
-      <span class="ct-label">TOTAL</span>
-      <span class="ct-val" id="cartTotal">$0</span>
+      <span>TOTAL ESTIMADO</span>
+      <span id="cartTotal" style="color:var(--yellow);font-weight:800;">$0</span>
     </div>
-    <div class="checkout-btn-wrap">
-      <button class="checkout-btn" onclick="openCheckout()">📋 Confirmar Pedido →</button>
+    <div style="padding:16px;">
+      <button class="checkout-btn" onclick="openCheckout()">CONTINUAR PEDIDO →</button>
     </div>
   </div>
 </div>
 
-<!-- CHECKOUT DRAWER -->
 <div id="checkoutDrawer">
-  <div class="co-overlay" onclick="closeCheckout()"></div>
-  <div class="co-panel">
-    <div class="co-handle"></div>
+  <div class="overlay" onclick="closeCheckout()"></div>
+  <div class="panel">
     <div class="co-header">
-      <button class="co-back" onclick="closeCheckout()">← Volver</button>
-      <h2>📋 Datos del Pedido</h2>
+      <button onclick="closeCheckout()" style="background:none;border:none;color:var(--yellow);">← Volver</button>
+      <h2>📋 Datos de Entrega</h2>
     </div>
     <div class="co-body">
-
-      <!-- Order type tabs -->
-      <div class="form-ot">
-        <button class="form-ot-btn active" id="fotDom" onclick="setFormOT('domicilio')">🛵 Domicilio</button>
-        <button class="form-ot-btn" id="fotMesa" onclick="setFormOT('mesa')">🍽️ En Mesa</button>
-      </div>
-
-      <!-- Summary -->
-      <div class="order-summary">
-        <div class="os-title">🧾 Resumen</div>
-        <div id="osSummary"></div>
-        <div class="os-total"><span>TOTAL</span><span id="osTotal">$0</span></div>
-      </div>
-
-      <!-- Client data -->
-      <div class="saved-badge" id="savedBadge">
-        ✅ Datos recordados de tu último pedido
-        <button class="saved-clear" onclick="clearSavedData()">Borrar</button>
-      </div>
       <div class="form-group">
-        <label class="form-label">👤 Nombre completo</label>
-        <input type="text" id="fNombre" class="form-input" placeholder="Tu nombre">
+        <label class="form-label">👤 Tu Nombre</label>
+        <input type="text" id="fNombre" class="form-input" placeholder="¿A quién entregamos?">
       </div>
-      <div class="form-group">
-        <label class="form-label">📱 WhatsApp</label>
-        <input type="tel" id="fWhatsApp" class="form-input" placeholder="3XX XXX XXXX">
-      </div>
-
-      <!-- Domicilio fields -->
-      <div class="domicilio-fields" id="domFields">
+      <div id="domFields">
         <div class="form-group">
-          <label class="form-label">📍 Dirección de entrega</label>
-          <input type="text" id="fDireccion" class="form-input" placeholder="Calle, barrio, referencia">
-          <div class="gps-box">
-            <button class="gps-btn" id="gpsBtn" onclick="getGPS()">
-              📡 Compartir mi ubicación GPS
-            </button>
-            <div class="gps-status" id="gpsStatus">Opcional — ayuda al domiciliario a encontrarte exacto.</div>
-            <div id="gpsMapWrap" style="display:none;">
-              <a class="gps-map-link" id="gpsMapLink" target="_blank">🗺️ Ver mi ubicación en Google Maps</a>
-            </div>
-          </div>
+          <label class="form-label">📍 Dirección Exacta</label>
+          <input type="text" id="fDireccion" class="form-input" placeholder="Calle, Barrio, Apto">
+          <button class="gps-btn" id="gpsBtn" onclick="getGPS()">📡 Compartir Ubicación GPS</button>
+          <div id="gpsStatus" style="font-size:.7rem;margin-top:5px;color:#888;">Ubicación opcional para mayor rapidez.</div>
         </div>
       </div>
-
-      <!-- Mesa field -->
-      <div class="mesa-field" id="mesaField">
+      <div id="mesaField" style="display:none;">
         <div class="form-group">
-          <label class="form-label">🍽️ Número de mesa</label>
-          <input type="text" id="fMesa" class="form-input" placeholder="Ej: Mesa 4">
+          <label class="form-label">🍽️ Número de Mesa</label>
+          <input type="text" id="fMesa" class="form-input" placeholder="Ej: Mesa 2">
         </div>
       </div>
-
-      <!-- Observaciones -->
       <div class="form-group">
-        <label class="form-label">📝 Observaciones (opcional)</label>
-        <textarea id="fObs" class="form-textarea" placeholder="Ej: sin picante, término del asado, ingredientes a retirar..."></textarea>
+        <label class="form-label">📝 Notas Adicionales</label>
+        <textarea id="fObs" class="form-textarea" placeholder="¿Algún ingrediente secreto menos?"></textarea>
       </div>
-
-      <!-- Payment -->
-      <div class="form-group">
-        <label class="form-label">💳 Forma de pago</label>
-        <div class="pay-opts">
-          <button class="pay-opt" id="pay-efectivo" onclick="selectPay('efectivo')">
-            <span class="pay-ico">💵</span>Efectivo
-          </button>
-          <button class="pay-opt" id="pay-nequi" onclick="selectPay('nequi')">
-            <span class="pay-ico">📲</span>Nequi
-          </button>
-          <button class="pay-opt" id="pay-daviplata" onclick="selectPay('daviplata')">
-            <span class="pay-ico">🏦</span>Daviplata
-          </button>
-          <button class="pay-opt" id="pay-transferencia" onclick="selectPay('transferencia')">
-            <span class="pay-ico">🔄</span>Transferencia
-          </button>
-        </div>
-      </div>
-
-      <button class="send-btn" onclick="sendOrder()">
-        <span>📲</span> ENVIAR PEDIDO POR WHATSAPP
-      </button>
-      <div class="send-err" id="sendErr"></div>
-
+      <button class="send-btn" onclick="sendOrder()">📲 ENVIAR A LA ABUELA POR WHATSAPP</button>
     </div>
   </div>
 </div>
 
-<!-- SUCCESS -->
 <div id="successScreen">
-  <div class="success-ico">🎉</div>
-  <h2>¡Pedido Enviado!</h2>
-  <p>Tu pedido fue enviado al restaurante por WhatsApp.<br>En breve te confirmarán.</p>
-  <button class="success-back" onclick="resetOrder()">🍽️ Hacer otro pedido</button>
+  <div style="font-size:4rem;">🎉</div>
+  <h2 style="font-family:'Bebas Neue';color:var(--yellow);">¡Pedido en Camino!</h2>
+  <p>Tu orden ha sido enviada.<br>La Abuela empezará a prepararla con amor.</p>
+  <button class="checkout-btn" onclick="location.reload()" style="max-width:200px;">Hacer otro pedido</button>
 </div>
 
 <script>
-// ========== SUBSCRIPTION ==========
-const VALID_CODES=['AREPA2025','AX4VIP','MENU10'];
-const SUB_KEY='ax4_sub_expiry2';
-const TRIAL_KEY='ax4_trial2';
+// ========== LÓGICA DE CONTROL (Mismo modelo ArepaX4) ==========
+const VALID_CODES=['ABUELA2025','PROMO2026','VIBRAS'];
+const SUB_KEY='abuela_sub_expiry';
 const DAYS10=10*24*60*60*1000;
-function nowMs(){return Date.now();}
-function getExpiry(){const v=localStorage.getItem(SUB_KEY);return v?parseInt(v):null;}
-function setExpiry(ts){localStorage.setItem(SUB_KEY,String(ts));}
-function checkAccess(){const e=getExpiry();if(!e)return'none';return nowMs()<e?'active':'expired';}
+
+function checkAccess(){
+  const e = localStorage.getItem(SUB_KEY);
+  if(!e) return 'none';
+  return Date.now() < parseInt(e) ? 'active' : 'expired';
+}
+
 function activateCode(){
-  const v=document.getElementById('codeInput').value.trim().toUpperCase();
-  const err=document.getElementById('gateErr');
-  if(!v){err.textContent='Ingresa un código.';return;}
-  if(VALID_CODES.includes(v)){setExpiry(nowMs()+DAYS10);openMenu();}
-  else err.textContent='❌ Código inválido.';
+  const v = document.getElementById('codeInput').value.toUpperCase().trim();
+  if(VALID_CODES.includes(v)){
+    localStorage.setItem(SUB_KEY, (Date.now() + DAYS10).toString());
+    openMenu();
+  } else {
+    document.getElementById('gateErr').textContent='❌ Código no válido';
+  }
 }
-document.getElementById('codeInput').addEventListener('keydown',e=>{if(e.key==='Enter')activateCode();});
+
 function startTrial(){
-  if(localStorage.getItem(TRIAL_KEY)){document.getElementById('gateErr').textContent='Ya usaste el período de prueba.';return;}
-  localStorage.setItem(TRIAL_KEY,'1');setExpiry(nowMs()+DAYS10);openMenu();
+  localStorage.setItem(SUB_KEY, (Date.now() + DAYS10).toString());
+  openMenu();
 }
+
 function openMenu(){document.getElementById('gate').classList.add('hidden');}
 
-// ========== CLOCK ==========
-function pad(n){return String(n).padStart(2,'0');}
-function tickClock(){
-  const n=new Date();
-  const col=new Date(n.toLocaleString('en-US',{timeZone:'America/Bogota'}));
-  document.getElementById('clock').textContent=`${pad(col.getHours())}:${pad(col.getMinutes())}:${pad(col.getSeconds())}`;
-  const days=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-  const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-  document.getElementById('clockDate').textContent=`${days[col.getDay()]} ${col.getDate()} ${months[col.getMonth()]}`;
-  const exp=getExpiry();
+// ========== RELOJ COLOMBIA ==========
+function tick(){
+  const col = new Date(new Date().toLocaleString("en-US", {timeZone: "America/Bogota"}));
+  document.getElementById('clock').textContent = col.toTimeString().split(' ')[0];
+  document.getElementById('clockDate').textContent = col.toLocaleDateString('es-CO', {weekday:'short', day:'numeric', month:'short'}).toUpperCase();
+  
+  const exp = localStorage.getItem(SUB_KEY);
   if(exp){
-    const rem=exp-n.getTime();
-    if(rem>0){
-      const d=Math.floor(rem/86400000),h=Math.floor((rem%86400000)/3600000),m=Math.floor((rem%3600000)/60000);
-      document.getElementById('countdown').textContent=`${pad(d)}D ${pad(h)}H ${pad(m)}M`;
-    }else{
-      document.getElementById('countdown').textContent='VENCIDO';
+    const rem = exp - Date.now();
+    if(rem > 0){
+      const d = Math.floor(rem/86400000), h = Math.floor((rem%86400000)/3600000);
+      document.getElementById('countdown').textContent = `${d}D ${h}H`;
+    } else {
       document.getElementById('expired').classList.add('show');
     }
   }
 }
-setInterval(tickClock,1000);tickClock();
+setInterval(tick, 1000); tick();
 
-// ========== ORDER TYPE ==========
-let orderType='domicilio';
+// ========== CARRITO Y PEDIDOS ==========
+let cart = {};
+let orderType = 'domicilio';
+let gpsCoords = null;
+
 function setOrderType(t){
-  orderType=t;
-  document.getElementById('otDom').classList.toggle('active',t==='domicilio');
-  document.getElementById('otMesa').classList.toggle('active',t==='mesa');
-  setFormOT(t);
-}
-function setFormOT(t){
-  orderType=t;
-  document.getElementById('fotDom').classList.toggle('active',t==='domicilio');
-  document.getElementById('fotMesa').classList.toggle('active',t==='mesa');
-  document.getElementById('domFields').style.display=t==='domicilio'?'block':'none';
-  document.getElementById('mesaField').style.display=t==='mesa'?'block':'none';
+  orderType = t;
+  document.getElementById('otDom').classList.toggle('active', t==='domicilio');
+  document.getElementById('otMesa').classList.toggle('active', t==='mesa');
+  document.getElementById('domFields').style.display = t==='domicilio'?'block':'none';
+  document.getElementById('mesaField').style.display = t==='mesa'?'block':'none';
 }
 
-// ========== CART ==========
-let cart={};
-function fmtPrice(p){return'$'+p.toLocaleString('es-CO');}
-function getItemData(id){
-  const el=document.querySelector(`.mi[data-id="${id}"]`);
-  return{name:el.dataset.name,price:parseInt(el.dataset.price)||0};
-}
-function changeQty(id,delta){
-  if(!cart[id])cart[id]=0;
-  cart[id]=Math.max(0,cart[id]+delta);
-  if(cart[id]===0)delete cart[id];
-  document.getElementById('qty-'+id).textContent=cart[id]||0;
-  const minusBtn=document.querySelector(`.mi[data-id="${id}"] .add-btn.minus`);
-  if(minusBtn)minusBtn.classList.toggle('disabled',!cart[id]);
-  updateCartUI();
-}
-function cartTotal(){
-  return Object.entries(cart).reduce((s,[id,qty])=>{
-    const{price}=getItemData(id);return s+price*qty;
-  },0);
-}
-function cartCount(){return Object.values(cart).reduce((s,v)=>s+v,0);}
-function updateCartUI(){
-  const count=cartCount();
-  const total=cartTotal();
-  const countEl=document.getElementById('cartCount');
-  countEl.textContent=count;
-  countEl.classList.toggle('hidden',count===0);
-  const floatCart=document.getElementById('floatCart');
-  floatCart.classList.toggle('hidden',count===0);
-  document.getElementById('fcTotal').textContent=fmtPrice(total);
-  document.getElementById('cartTotal').textContent=fmtPrice(total);
-  renderCartItems();
-}
-function renderCartItems(){
-  const el=document.getElementById('cartItems');
-  if(!Object.keys(cart).length){el.innerHTML='<div class="cart-empty">Tu carrito está vacío.<br>Agrega productos del menú.</div>';return;}
-  el.innerHTML=Object.entries(cart).map(([id,qty])=>{
-    const{name,price}=getItemData(id);
-    return`<div class="ci">
-      <div class="ci-name">${name}</div>
-      <div class="ci-qty-wrap">
-        <button class="add-btn minus" style="width:28px;height:28px;font-size:.9rem;" onclick="changeQty('${id}',-1)">−</button>
-        <span class="ci-qty">${qty}</span>
-        <button class="add-btn" style="width:28px;height:28px;font-size:.9rem;" onclick="changeQty('${id}',1)">+</button>
-      </div>
-      <div class="ci-subtotal">${fmtPrice(price*qty)}</div>
-      <button class="ci-remove" onclick="removeItem('${id}')">🗑</button>
-    </div>`;
-  }).join('');
-}
-function removeItem(id){
-  const qty=cart[id]||0;
-  if(qty>0){
-    delete cart[id];
-    document.getElementById('qty-'+id).textContent=0;
-    const minusBtn=document.querySelector(`.mi[data-id="${id}"] .add-btn.minus`);
-    if(minusBtn)minusBtn.classList.add('disabled');
-    updateCartUI();
-  }
+function changeQty(id, delta){
+  const el = document.querySelector(`.mi[data-id="${id}"]`);
+  const name = el.dataset.name;
+  const price = parseInt(el.dataset.price) || 0;
+  
+  if(!cart[id]) cart[id] = {qty:0, name, price};
+  cart[id].qty = Math.max(0, cart[id].qty + delta);
+  if(cart[id].qty === 0) delete cart[id];
+  
+  document.getElementById('qty-'+id).textContent = cart[id]?.qty || 0;
+  document.querySelector(`.mi[data-id="${id}"] .add-btn.minus`).classList.toggle('disabled', !cart[id]);
+  updateUI();
 }
 
-// ========== DRAWERS ==========
+function updateUI(){
+  let count = 0, total = 0;
+  Object.values(cart).forEach(i => { count += i.qty; total += (i.qty * i.price); });
+  
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartCount').classList.toggle('hidden', count===0);
+  document.getElementById('floatCart').classList.toggle('hidden', count===0);
+  document.getElementById('fcTotal').textContent = '$'+total.toLocaleString();
+  document.getElementById('cartTotal').textContent = '$'+total.toLocaleString();
+}
+
 function openCart(){
-  if(!Object.keys(cart).length)return;
+  const list = document.getElementById('cartItems');
+  list.innerHTML = Object.entries(cart).map(([id, item]) => `
+    <div class="ci">
+      <div class="ci-name">${item.qty}x ${item.name}</div>
+      <div class="ci-subtotal">$${(item.qty*item.price).toLocaleString()}</div>
+    </div>
+  `).join('');
   document.getElementById('cartDrawer').classList.add('open');
 }
-function closeCart(){document.getElementById('cartDrawer').classList.remove('open');}
-function openCheckout(){
-  if(!Object.keys(cart).length)return;
-  renderOrderSummary();
-  closeCart();
-  setFormOT(orderType);
-  loadClientData();
-  document.getElementById('checkoutDrawer').classList.add('open');
-}
-function closeCheckout(){document.getElementById('checkoutDrawer').classList.remove('open');}
-function renderOrderSummary(){
-  const sum=document.getElementById('osSummary');
-  sum.innerHTML=Object.entries(cart).map(([id,qty])=>{
-    const{name,price}=getItemData(id);
-    return`<div class="os-item"><span>${qty}x ${name}</span><span>${fmtPrice(price*qty)}</span></div>`;
-  }).join('');
-  document.getElementById('osTotal').textContent=fmtPrice(cartTotal());
-}
 
-// ========== DATOS CLIENTE — localStorage ==========
-const CLIENT_KEY='ax4_client_data';
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); }
+function openCheckout(){ closeCart(); document.getElementById('checkoutDrawer').classList.add('open'); }
+function closeCheckout(){ document.getElementById('checkoutDrawer').classList.remove('open'); }
 
-function saveClientData(){
-  const data={
-    nombre: document.getElementById('fNombre').value.trim(),
-    wa:     document.getElementById('fWhatsApp').value.trim(),
-    dir:    document.getElementById('fDireccion').value.trim()
-  };
-  if(data.nombre||data.wa) localStorage.setItem(CLIENT_KEY, JSON.stringify(data));
-}
-
-function loadClientData(){
-  try{
-    const raw=localStorage.getItem(CLIENT_KEY);
-    if(!raw) return;
-    const d=JSON.parse(raw);
-    if(d.nombre) document.getElementById('fNombre').value=d.nombre;
-    if(d.wa)     document.getElementById('fWhatsApp').value=d.wa;
-    if(d.dir)    document.getElementById('fDireccion').value=d.dir;
-    if(d.nombre||d.wa){
-      document.getElementById('savedBadge').classList.add('show');
-    }
-  }catch(e){}
-}
-
-function clearSavedData(){
-  localStorage.removeItem(CLIENT_KEY);
-  document.getElementById('fNombre').value='';
-  document.getElementById('fWhatsApp').value='';
-  document.getElementById('fDireccion').value='';
-  document.getElementById('savedBadge').classList.remove('show');
-}
-
-// ========== PAYMENT ==========
-let selectedPay='';
-function selectPay(p){
-  selectedPay=p;
-  ['efectivo','nequi','daviplata','transferencia'].forEach(k=>{
-    document.getElementById('pay-'+k).classList.toggle('selected',k===p);
-  });
-}
-
-// ========== GPS ==========
-let gpsCoords=null;
 function getGPS(){
-  const btn=document.getElementById('gpsBtn');
-  const status=document.getElementById('gpsStatus');
-  const mapWrap=document.getElementById('gpsMapWrap');
-  if(!navigator.geolocation){
-    status.textContent='⚠️ Tu navegador no soporta GPS.';
-    status.className='gps-status err';
-    return;
-  }
-  btn.textContent='⏳ Obteniendo ubicación...';
-  btn.classList.add('loading');
-  status.textContent='Esperando permiso de ubicación...';
-  status.className='gps-status loading';
-  navigator.geolocation.getCurrentPosition(
-    pos=>{
-      const{latitude:lat,longitude:lng,accuracy:acc}=pos.coords;
-      gpsCoords={lat,lng,acc};
-      btn.textContent='✅ Ubicación capturada';
-      btn.style.borderColor='#4ade80';
-      btn.style.background='rgba(74,222,128,.08)';
-      status.textContent=`📍 Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)} · Precisión: ±${Math.round(acc)}m`;
-      status.className='gps-status ok';
-      const mapUrl=`https://www.google.com/maps?q=${lat},${lng}`;
-      const link=document.getElementById('gpsMapLink');
-      link.href=mapUrl;
-      mapWrap.style.display='block';
-    },
-    err=>{
-      btn.textContent='📡 Compartir mi ubicación GPS';
-      btn.classList.remove('loading');
-      let msg='No se pudo obtener la ubicación.';
-      if(err.code===1) msg='❌ Permiso denegado. Activa la ubicación en tu navegador.';
-      else if(err.code===2) msg='❌ Señal GPS no disponible. Intenta en exterior.';
-      else if(err.code===3) msg='❌ Tiempo de espera agotado. Intenta de nuevo.';
-      status.textContent=msg;
-      status.className='gps-status err';
-      gpsCoords=null;
-    },
-    {enableHighAccuracy:true,timeout:12000,maximumAge:0}
-  );
+  navigator.geolocation.getCurrentPosition(p => {
+    gpsCoords = `${p.coords.latitude},${p.coords.longitude}`;
+    document.getElementById('gpsBtn').textContent = '✅ UBICACIÓN CAPTURADA';
+    document.getElementById('gpsStatus').textContent = 'Coordenadas: ' + gpsCoords;
+  });
 }
 
-// ========== SEND ORDER ==========
 function sendOrder(){
-  const nombre=document.getElementById('fNombre').value.trim();
-  const wa=document.getElementById('fWhatsApp').value.trim();
-  const obs=document.getElementById('fObs').value.trim();
-  const err=document.getElementById('sendErr');
-  err.textContent='';
+  const nombre = document.getElementById('fNombre').value;
+  if(!nombre) { alert("Por favor ingresa tu nombre"); return; }
 
-  if(!nombre){err.textContent='Por favor ingresa tu nombre.';return;}
-  if(!wa){err.textContent='Por favor ingresa tu WhatsApp.';return;}
-  if(orderType==='domicilio'&&!document.getElementById('fDireccion').value.trim()){err.textContent='Ingresa la dirección de entrega.';return;}
-  if(orderType==='mesa'&&!document.getElementById('fMesa').value.trim()){err.textContent='Ingresa el número de mesa.';return;}
-  if(!selectedPay){err.textContent='Selecciona la forma de pago.';return;}
-  if(!Object.keys(cart).length){err.textContent='El carrito está vacío.';return;}
+  let msg = `🔥 *NUEVO PEDIDO — LA ABUELA* 🔥\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `👤 *Cliente:* ${nombre}\n`;
+  msg += `🛵 *Tipo:* ${orderType.toUpperCase()}\n`;
+  if(orderType==='domicilio') msg += `📍 *Dirección:* ${document.getElementById('fDireccion').value}\n`;
+  if(orderType==='mesa') msg += `🍽️ *Mesa:* ${document.getElementById('fMesa').value}\n`;
+  if(gpsCoords) msg += `🗺️ *GPS:* https://www.google.com/maps?q=${gpsCoords}\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `🧾 *PRODUCTOS:*\n`;
+  Object.values(cart).forEach(i => { msg += `• ${i.qty}x ${i.name}\n`; });
+  msg += `━━━━━━━━━━━━━━━━━━━\n`;
+  if(document.getElementById('fObs').value) msg += `📝 *Notas:* ${document.getElementById('fObs').value}\n`;
+  msg += `\n_Enviado desde Tarjeta Digital App_`;
 
-  // Guardar datos del cliente para próximos pedidos
-  saveClientData();
-
-  // Build message
-  const tipoEmoji=orderType==='domicilio'?'🛵':'🍽️';
-  const tipoLabel=orderType==='domicilio'?'DOMICILIO':'EN MESA';
-  let msg=`🔥 *NUEVO PEDIDO — AREPA X4* 🔥\n`;
-  msg+=`━━━━━━━━━━━━━━━━━━━\n`;
-  msg+=`${tipoEmoji} *Tipo:* ${tipoLabel}\n`;
-  msg+=`👤 *Nombre:* ${nombre}\n`;
-  msg+=`📱 *WhatsApp:* ${wa}\n`;
-  if(orderType==='domicilio'){
-    msg+=`📍 *Dirección:* ${document.getElementById('fDireccion').value.trim()}\n`;
-    if(gpsCoords){
-      const mapUrl=`https://www.google.com/maps?q=${gpsCoords.lat},${gpsCoords.lng}`;
-      msg+=`🗺️ *Ubicación GPS:* ${mapUrl}\n`;
-      msg+=`📡 _(±${Math.round(gpsCoords.acc)}m de precisión)_\n`;
-    }
-  }
-  if(orderType==='mesa') msg+=`🍽️ *Mesa:* ${document.getElementById('fMesa').value.trim()}\n`;
-  msg+=`━━━━━━━━━━━━━━━━━━━\n`;
-  msg+=`🧾 *PRODUCTOS:*\n`;
-  Object.entries(cart).forEach(([id,qty])=>{
-    const{name,price}=getItemData(id);
-    msg+=`  • ${qty}x ${name}`;
-    if(price>0) msg+=` — ${fmtPrice(price*qty)}`;
-    msg+=`\n`;
-  });
-  msg+=`━━━━━━━━━━━━━━━━━━━\n`;
-  if(cartTotal()>0) msg+=`💰 *TOTAL:* ${fmtPrice(cartTotal())}\n`;
-  msg+=`💳 *Pago:* ${selectedPay.toUpperCase()}\n`;
-  if(obs) msg+=`📝 *Obs:* ${obs}\n`;
-  msg+=`━━━━━━━━━━━━━━━━━━━\n`;
-  msg+=`_Pedido enviado desde el Menú Digital Arepa X4_\n`;
-  msg+=`_App desarrollada por *Vibras Positivas HM* · 3117700431_`;
-
-  const phone='573137340806';
-  const encoded=encodeURIComponent(msg);
-  // Intentar abrir WhatsApp nativo directamente (sin popup de navegador)
-  const waNative=`whatsapp://send?phone=${phone}&text=${encoded}`;
-  const waWeb=`https://wa.me/${phone}?text=${encoded}`;
-
-  // Crear enlace invisible y hacer click — evita el popup "abrir enlace desde la web"
-  const a=document.createElement('a');
-  a.href=waNative;
-  a.style.display='none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-
-  // Si WhatsApp no está instalado, abrir wa.me como fallback tras 1.5s
-  const fallback=setTimeout(()=>{ window.location.href=waWeb; },1500);
-  window.addEventListener('blur',()=>clearTimeout(fallback),{once:true});
-
-  setTimeout(()=>{
-    closeCheckout();
-    document.getElementById('successScreen').classList.add('show');
-  }, 800);
+  const waUrl = `https://wa.me/573114306195?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank');
+  document.getElementById('successScreen').classList.add('show');
 }
 
-function resetOrder(){
-  // Limpiar carrito
-  Object.keys(cart).forEach(id=>{
-    cart[id]=0;
-    const el=document.getElementById('qty-'+id);
-    if(el) el.textContent=0;
-    const btn=document.querySelector(`.mi[data-id="${id}"] .add-btn.minus`);
-    if(btn) btn.classList.add('disabled');
-  });
-  cart={};
-  updateCartUI();
-  selectedPay='';
-  // NO borramos nombre/wa/dirección — quedan para el próximo pedido
-  document.getElementById('fMesa').value='';
-  document.getElementById('fObs').value='';
-  document.getElementById('sendErr').textContent='';
-  // Reset GPS
-  gpsCoords=null;
-  const gpsBtn=document.getElementById('gpsBtn');
-  gpsBtn.textContent='📡 Compartir mi ubicación GPS';
-  gpsBtn.classList.remove('loading');
-  gpsBtn.style.borderColor='';gpsBtn.style.background='';
-  document.getElementById('gpsStatus').textContent='Opcional — ayuda al domiciliario a encontrarte exacto.';
-  document.getElementById('gpsStatus').className='gps-status';
-  document.getElementById('gpsMapWrap').style.display='none';
-  document.getElementById('successScreen').classList.remove('show');
-}
-
-// ========== INIT ==========
-(function init(){
-  const status=checkAccess();
-  if(status==='active') openMenu();
-  else if(status==='expired'){
-    document.getElementById('gate').classList.add('hidden');
-    document.getElementById('expired').classList.add('show');
-  }
-  setFormOT('domicilio');
-})();
+// INIT
+if(checkAccess() === 'active') openMenu();
 </script>
 </body>
 </html>
